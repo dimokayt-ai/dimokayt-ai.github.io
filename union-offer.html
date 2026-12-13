@@ -53,7 +53,7 @@ a{color:inherit}
 .brand span{color:var(--muted);font-size:.82rem}
 .top a.cta-sm{
   text-decoration:none;background:var(--amber);color:var(--ink);
-  padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;
+  padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem; /* кнопки */
   transition:transform .18s ease, background-color .18s ease;
 }
 .top a.cta-sm:hover{transform:translateY(-1px);background:var(--amber-deep)}
@@ -61,7 +61,7 @@ a{color:inherit}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{
   font-family:var(--font-head);
-  font-weight:700;
+  font-weight:500;
   font-size:var(--step3);
   line-height:1.02;
   letter-spacing:-.015em;
@@ -75,7 +75,7 @@ a{color:inherit}
 .btn{
   display:inline-flex;align-items:center;gap:10px;
   text-decoration:none;background:var(--amber);color:var(--ink);
-  font-weight:700;padding:14px 26px;border-radius:999px;
+  font-weight:600;padding:14px 26px;border-radius:999px;
   transition:transform .18s ease, background-color .18s ease;
 }
 .btn:hover{transform:translateY(-2px);background:var(--amber-deep)}
@@ -107,7 +107,7 @@ section h2{
   transition:transform .18s ease, border-color .18s ease;
 }
 .work:hover{transform:translateY(-3px);border-color:var(--amber)}
-.work .tag{color:var(--amber);font-size:.82rem;font-weight:700}
+.work .tag{color:var(--amber);font-size:.82rem;font-weight:600}
 .work h3{font-size:1.12rem;margin:6px 0 6px}
 .work p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .work span{font-size:.86rem;color:var(--text);text-decoration:underline;text-underline-offset:3px}
@@ -126,10 +126,10 @@ section h2{
 .contact p{color:var(--muted);margin:6px 0 0;max-width:46ch}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.84rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-/* появление при скролле */
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease, transform .55s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+/* один короткий вход при загрузке */
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{animation:enter .5s ease-out both}
+.hero-grid>*:nth-child(2){animation-delay:.08s;animation-duration:.5s}
 
 /* малый 3D: наклон hero-картинки за курсором */
 .tilt-wrap{perspective:1100px}
@@ -147,12 +147,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cube-stage{perspective:520px;display:grid;place-items:center;margin:18px 0 0}
 .cube{
   width:64px;height:64px;position:relative;transform-style:preserve-3d;
-  animation:cube-spin 16s linear infinite;
+  transform:rotateX(-18deg) rotateY(24deg);transition:transform .6s ease;
 }
+.cube-stage:hover .cube{transform:rotateX(-18deg) rotateY(384deg)}
 .cube span{
   position:absolute;inset:0;display:grid;place-items:center;
   border:1px solid var(--line);background:color-mix(in srgb,var(--amber) 12%,var(--surface));
-  color:var(--text);font-size:.72rem;font-weight:700;border-radius:8px;
+  color:var(--text);font-size:.72rem;font-weight:600;border-radius:8px;
 }
 .cube span:nth-child(1){transform:translateZ(32px)}
 .cube span:nth-child(2){transform:rotateY(180deg) translateZ(32px)}
@@ -160,8 +161,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .cube span:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}
 .cube span:nth-child(5){transform:rotateX(90deg) translateZ(32px)}
 .cube span:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
-@keyframes cube-spin{to{transform:rotateX(-18deg) rotateY(342deg)}}
-@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-18deg) rotateY(24deg)}}
+
+@media (prefers-reduced-motion:reduce){.cube{transition:none;transform:rotateX(-18deg) rotateY(24deg)}}
 
 a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
 @media (max-width:900px){
@@ -204,8 +205,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
       <div>
         <div class="tilt-wrap">
           <figure class="hero-figure tilt">
-            <img src="https://dimokayt-ai.github.io/union-offer/ad.png" alt="Пример сайта для кофейни на ноутбуке" width="1536" height="1024">
-            <figcaption>Так выглядит визитка: услуги, цены, фото и запись.</figcaption>
+            <img src="https://dimokayt-ai.github.io/union-offer/ad.png" alt="Ноутбук с открытым сайтом кофейни на тёмном столе" width="1536" height="1024">
+            <figcaption>Ноутбук с сайтом кофейни: услуги, цены и запись.</figcaption>
           </figure>
         </div>
         <div class="cube-stage" aria-hidden="true">
@@ -299,22 +300,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
 </footer>
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // мягкое появление секций
-  var targets = document.querySelectorAll('section, .work, .benefits li');
-  if (!reduce && 'IntersectionObserver' in window) {
-    targets.forEach(function(el, i){
-      el.classList.add('reveal');
-      el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms';
-    });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-    targets.forEach(function(el){ io.observe(el); });
-  }
 
   // малый 3D: наклон картинки за курсором
   var wrap = document.querySelector('.tilt-wrap');
