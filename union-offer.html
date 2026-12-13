@@ -12,7 +12,7 @@
   --surface:#141d27;
   --line:#26313d;
   --text:#f2f5f8;
-  --muted:#9aa7b4;
+  --muted:#b7c2cd;
   --amber:#ffb03c;
   --amber-deep:#e08a12;
   --ink:#1a130a;
@@ -126,6 +126,43 @@ section h2{
 .contact p{color:var(--muted);margin:6px 0 0;max-width:46ch}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.84rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* появление при скролле */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease, transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* малый 3D: наклон hero-картинки за курсором */
+.tilt-wrap{perspective:1100px}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease;will-change:transform}
+.tilt::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(255,255,255,.10),transparent 42%);
+  opacity:0;transition:opacity .25s ease;
+}
+.hero-figure{position:relative}
+.tilt-wrap:hover .tilt::after{opacity:1}
+@media (prefers-reduced-motion:reduce){.tilt{transition:none;transform:none!important}.tilt::after{opacity:0}}
+
+/* маленький 3D-куб со сроком */
+.cube-stage{perspective:520px;display:grid;place-items:center;margin:18px 0 0}
+.cube{
+  width:64px;height:64px;position:relative;transform-style:preserve-3d;
+  animation:cube-spin 16s linear infinite;
+}
+.cube span{
+  position:absolute;inset:0;display:grid;place-items:center;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--amber) 12%,var(--surface));
+  color:var(--text);font-size:.72rem;font-weight:700;border-radius:8px;
+}
+.cube span:nth-child(1){transform:translateZ(32px)}
+.cube span:nth-child(2){transform:rotateY(180deg) translateZ(32px)}
+.cube span:nth-child(3){transform:rotateY(90deg) translateZ(32px)}
+.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(32px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(32px)}
+.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(32px)}
+@keyframes cube-spin{to{transform:rotateX(-18deg) rotateY(342deg)}}
+@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-18deg) rotateY(24deg)}}
+
 a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr}
@@ -164,10 +201,20 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
           <a class="btn btn-ghost" href="#works">Смотреть работы</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img src="https://raw.githack.com/dimokayt-ai/union-offer/main/ad.png" alt="Пример сайта для кофейни на ноутбуке" width="1536" height="1024">
-        <figcaption>Так выглядит визитка: услуги, цены, фото и запись.</figcaption>
-      </figure>
+      <div>
+        <div class="tilt-wrap">
+          <figure class="hero-figure tilt">
+            <img src="https://dimokayt-ai.github.io/union-offer/ad.png" alt="Пример сайта для кофейни на ноутбуке" width="1536" height="1024">
+            <figcaption>Так выглядит визитка: услуги, цены, фото и запись.</figcaption>
+          </figure>
+        </div>
+        <div class="cube-stage" aria-hidden="true">
+          <div class="cube">
+            <span>2–3</span><span>дня</span><span>сайт</span>
+            <span>без<br>подписки</span><span>под<br>ключ</span><span>2026</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -250,5 +297,38 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offs
     <span>Telegram @blisme</span>
   </div>
 </footer>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // мягкое появление секций
+  var targets = document.querySelectorAll('section, .work, .benefits li');
+  if (!reduce && 'IntersectionObserver' in window) {
+    targets.forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  // малый 3D: наклон картинки за курсором
+  var wrap = document.querySelector('.tilt-wrap');
+  var tilt = document.querySelector('.tilt');
+  if (wrap && tilt && !reduce && window.matchMedia('(pointer:fine)').matches) {
+    wrap.addEventListener('pointermove', function(ev){
+      var r = wrap.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5;
+      var y = (ev.clientY - r.top) / r.height - .5;
+      tilt.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg)';
+    });
+    wrap.addEventListener('pointerleave', function(){ tilt.style.transform = ''; });
+  }
+})();
+</script>
 </body>
 </html>
