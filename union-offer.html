@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт для бизнеса за 2–3 дня — Кирилл Волков</title>
+<meta name="description" content="Сайты-визитки для малого бизнеса: услуги, цены, фото, карта и кнопка связи. Срок 2–3 дня, без абонплаты. Стартовый пакет для Союза предпринимателей России.">
+<style>
+:root{
+  --bg:#0b0f14;
+  --bg-soft:#111821;
+  --surface:#141d27;
+  --line:#26313d;
+  --text:#f2f5f8;
+  --muted:#9aa7b4;
+  --amber:#ffb03c;
+  --amber-deep:#e08a12;
+  --ink:#1a130a;
+  --radius:16px;
+  --radius-sm:10px;
+  --max:1120px;
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --font-head:"Georgia","Times New Roman",serif;
+  --step-1:clamp(1rem,.95rem + .2vw,1.06rem);
+  --step0:clamp(1.1rem,1rem + .35vw,1.25rem);
+  --step2:clamp(1.6rem,1.2rem + 1.2vw,2.4rem);
+  --step3:clamp(2.4rem,1.6rem + 3.2vw,4.6rem);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:var(--step-1);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.top{
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-size:.98rem;letter-spacing:.01em}
+.brand span{color:var(--muted);font-size:.82rem}
+.top a.cta-sm{
+  text-decoration:none;background:var(--amber);color:var(--ink);
+  padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;
+  transition:transform .18s ease, background-color .18s ease;
+}
+.top a.cta-sm:hover{transform:translateY(-1px);background:var(--amber-deep)}
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:var(--step3);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin:0 0 18px;
+  overflow-wrap:break-word;
+  min-width:0;
+}
+.hero h1 em{font-style:normal;color:var(--amber);display:block}
+.hero p{color:var(--muted);max-width:34ch;margin:0 0 26px;font-size:var(--step0)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;background:var(--amber);color:var(--ink);
+  font-weight:700;padding:14px 26px;border-radius:999px;
+  transition:transform .18s ease, background-color .18s ease;
+}
+.btn:hover{transform:translateY(-2px);background:var(--amber-deep)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--surface)}
+.hero-figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.hero-figure img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.hero-figure figcaption{color:var(--muted);font-size:.8rem;padding:10px 14px;border-top:1px solid var(--line)}
+section{padding:clamp(36px,5vw,64px) 0}
+section h2{
+  font-family:var(--font-head);
+  font-size:var(--step2);
+  line-height:1.15;
+  margin:0 0 8px;
+  letter-spacing:-.01em;
+}
+.lede{color:var(--muted);margin:0 0 28px;max-width:62ch}
+.benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.benefits li{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:16px 18px;font-size:.96rem;
+}
+.benefits li b{display:block;margin-bottom:4px}
+.benefits li span{color:var(--muted);font-size:.9rem}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.work{
+  display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.work:hover{transform:translateY(-3px);border-color:var(--amber)}
+.work .tag{color:var(--amber);font-size:.82rem;font-weight:700}
+.work h3{font-size:1.12rem;margin:6px 0 6px}
+.work p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.work span{font-size:.86rem;color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.package{
+  background:linear-gradient(160deg,var(--surface),var(--bg-soft));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(22px,4vw,36px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,40px);
+}
+.package h2{margin-bottom:6px}
+.package ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.package li{display:flex;gap:10px;align-items:flex-start;font-size:.96rem}
+.package li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--amber)}
+.package .note{color:var(--muted);font-size:.86rem;margin-top:14px}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.contact p{color:var(--muted);margin:6px 0 0;max-width:46ch}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.84rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .benefits,.works{grid-template-columns:1fr 1fr}
+  .package{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .benefits,.works{grid-template-columns:1fr}
+  .top a.cta-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .btn:hover,.work:hover,.top a.cta-sm:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <b>Кирилл Волков</b>
+      <span>сайты для малого бизнеса</span>
+    </div>
+    <a class="cta-sm" href="https://t.me/blisme">Написать в Telegram</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Сайт для бизнеса <em>за 2–3 дня</em></h1>
+        <p>Визитка с услугами, ценами, фото, картой и кнопкой связи. Без абонплаты.</p>
+        <div class="actions">
+          <a class="btn" href="https://t.me/blisme">Обсудить сайт</a>
+          <a class="btn btn-ghost" href="#works">Смотреть работы</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://raw.githack.com/dimokayt-ai/union-offer/main/ad.png" alt="Пример сайта для кофейни на ноутбуке" width="1536" height="1024">
+        <figcaption>Так выглядит визитка: услуги, цены, фото и запись.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Что входит</h2>
+      <p class="lede">Короткий сайт, который закрывает вопросы клиента и приводит заявки. Без конструкторов и лишних страниц.</p>
+      <ul class="benefits">
+        <li><b>Структура и тексты</b><span>Помогаю собрать услуги, цены и оффер в понятные блоки.</span></li>
+        <li><b>Фото и карта</b><span>Оформляю материалы, подключаю карту и кнопки связи.</span></li>
+        <li><b>Телефон и компьютер</b><span>Аккуратно выглядит на любом экране.</span></li>
+        <li><b>Срок 2–3 дня</b><span>После получения материалов и оплаты.</span></li>
+        <li><b>Фиксированная цена</b><span>Согласуем до старта, без доплат по ходу.</span></li>
+        <li><b>Неделя правок</b><span>Бесплатно после сдачи.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>Работы</h2>
+      <p class="lede">Три ниши, которые чаще всего спрашивают: общепит, салоны и подрядчики.</p>
+      <div class="works">
+        <a class="work" href="https://dimokayt-ai.github.io/shaurma-demo/" target="_blank" rel="noopener">
+          <div class="tag">Общепит</div>
+          <h3>Шаурма и гриль</h3>
+          <p>Меню, фото, доставка и заявка.</p>
+          <span>Открыть пример</span>
+        </a>
+        <a class="work" href="https://dimokayt-ai.github.io/krokus-kotlas/" target="_blank" rel="noopener">
+          <div class="tag">Салон красоты</div>
+          <h3>Крокус, Котлас</h3>
+          <p>Услуги, мастера, запись.</p>
+          <span>Открыть пример</span>
+        </a>
+        <a class="work" href="https://dimokayt-ai.github.io/stroyremont-demo/" target="_blank" rel="noopener">
+          <div class="tag">Стройка и ремонт</div>
+          <h3>Подрядчик, Аша</h3>
+          <p>Услуги, объекты, заявка.</p>
+          <span>Открыть пример</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="package">
+        <div>
+          <h2>Стартовый пакет для Союза</h2>
+          <p class="lede" style="margin-bottom:0">Первым 3–5 клиентам от Союза предпринимателей России.</p>
+          <p class="note">Срок фиксирую до старта. Работаю удалённо по всей России.</p>
+        </div>
+        <ul>
+          <li>Скидка 20% на сайт-визитку</li>
+          <li>Фиксированная стоимость до старта</li>
+          <li>Бесплатный экспресс-аудит онлайна</li>
+          <li>3–5 шагов улучшения даже без заказа</li>
+          <li>Помощь со структурой и текстами</li>
+          <li>Неделя бесплатных правок</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap contact">
+      <div>
+        <h2>Написать</h2>
+        <p>Telegram — самый быстрый способ. Отвечаю в течение дня, скажу срок и цену под вашу задачу.</p>
+      </div>
+      <a class="btn" href="https://t.me/blisme">@blisme в Telegram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Кирилл Волков · сайты-визитки для малого бизнеса</span>
+    <span>Telegram @blisme</span>
+  </div>
+</footer>
+</body>
+</html>
