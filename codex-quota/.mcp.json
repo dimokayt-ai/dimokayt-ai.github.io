@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "codex_quota": {
+      "command": "python",
+      "args": [
+        "-I",
+        "quota_monitor.py",
+        "mcp"
+      ],
+      "cwd": "."
+    }
+  }
+}
