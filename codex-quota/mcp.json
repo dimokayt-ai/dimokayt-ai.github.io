@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "codex_quota": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-I",
+        "${PLUGIN_ROOT}/quota_monitor.py",
+        "mcp"
+      ],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}
