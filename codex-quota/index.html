@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Codex Quota — твои лимиты</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./dashboard.js" defer></script>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">CQ</div><div>Codex Quota<small>Личный монитор</small></div></div><div class="badge"><span></span> Локальные данные</div></header>
+<section class="hero"><p class="eyebrow">ЛИМИТЫ CODEX</p><h1>Знай, сколько<br>осталось.</h1><p class="sub">Данные официального локального Codex. Без передачи авторизации, аккаунта и статистики на хостинг.</p></section>
+<div class="status" role="status" id="status">Нет снимка. Открой панель из Codex или импортируй JSON.</div>
+<section class="cards" id="cards" aria-label="Лимиты">
+<article class="card"><div class="cardtop"><h2>5 часов</h2><span class="tag">—</span></div><div class="value">—<small>%</small></div><div class="track"><div class="fill"></div></div><p>Пока неизвестно</p></article>
+<article class="card"><div class="cardtop"><h2>Неделя</h2><span class="tag">—</span></div><div class="value">—<small>%</small></div><div class="track"><div class="fill"></div></div><p>Пока неизвестно</p></article>
+</section>
+<section class="actions"><div><h2>Обновить данные</h2><p>Спроси в Codex: <strong>«Сколько лимита осталось?»</strong> Плагин получит свежий снимок, а ссылка откроет его здесь.</p></div><div class="buttons"><button id="import-button" class="primary">Импорт JSON</button><input id="import-file" type="file" accept=".json,application/json" hidden><button id="clear" class="secondary">Очистить</button></div></section>
+<section class="install"><div><p class="eyebrow">УСТАНОВКА НА ПК</p><h2>Один локальный инструмент.</h2><p>Python 3.9+ и авторизованный официальный Codex CLI. Скачай файл, проверь его и подключи MCP. Запусти новый чат Codex.</p></div><a class="source" href="./quota_monitor.py" download>Скачать quota_monitor.py</a><a class="source" href="./README.md">Инструкция и правила безопасности</a><div class="code" id="command">codex mcp add codex_quota -- python "C:\путь\quota_monitor.py" mcp</div><button class="secondary" id="copy-command">Скопировать команду</button></section>
+<footer>READ ONLY · Никаких токенов, облачных БД, аналитики или автоматических сбросов. На GitHub опубликован только код. <span>v1.0</span></footer>
+</main>
+</body></html>
