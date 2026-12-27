@@ -1,0 +1,10 @@
+{
+  "name": "quota-local",
+  "interface": {"displayName": "Codex Quota • локально"},
+  "plugins": [{
+    "name": "codex-quota",
+    "source": {"source": "local", "path": "./plugins/codex-quota"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
+    "category": "Productivity"
+  }]
+}
